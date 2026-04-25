@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Photobooth Bucin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- === LAYAR BACKGROUND === -->
+    <div class="bg-layer" id="bgLayer" aria-hidden="true">
+        <!-- Gradient blobs animasi -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <!-- Grid pattern -->
+        <div class="bg-grid"></div>
+        <!-- Noise texture -->
+        <div class="bg-noise"></div>
+    </div>
+
+    <!-- Floating particles -->
+    <div class="floating-decor" id="floatingDecor" aria-hidden="true"></div>
+
+    <!-- ========== LAYAR 1: LANDING ========== -->
+    <section class="screen active" id="landingScreen" role="main">
+        <div class="screen-inner">
+            <header class="brand">
+                <p class="brand-tag">Photobooth</p>
+                <h1 class="brand-title">Bucin</h1>
+                <p class="brand-sub">Ambil foto terbaikmu dengan tema favorit</p>
+            </header>
+
+            <div class="theme-section">
+                <h2 class="section-label">Pilih Theme</h2>
+                <div class="theme-cards" role="radiogroup" aria-label="Pilihan tema photobooth">
+                    <button class="theme-card selected" data-theme="bucin" role="radio" aria-checked="true">
+                        <div class="theme-preview theme-bucin-bg">
+                            <svg class="theme-icon" viewBox="0 0 40 40" width="36" height="36"><path d="M20 35 C10 25 2 18 2 11 A8 8 0 0 1 20 8 A8 8 0 0 1 38 11 C38 18 30 25 20 35Z" fill="#ff4d6d" opacity="0.9"/></svg>
+                        </div>
+                        <span class="theme-name">Bucin</span>
+                    </button>
+                    <button class="theme-card" data-theme="stitch" role="radio" aria-checked="false">
+                        <div class="theme-preview theme-stitch-bg">
+                            <svg class="theme-icon" viewBox="0 0 40 40" width="36" height="36"><circle cx="20" cy="22" r="14" fill="#81d4fa"/><ellipse cx="14" cy="19" rx="3.5" ry="4.5" fill="#1a1a2e"/><ellipse cx="26" cy="19" rx="3.5" ry="4.5" fill="#1a1a2e"/><circle cx="15.5" cy="17" r="1.5" fill="#fff"/><circle cx="27.5" cy="17" r="1.5" fill="#fff"/><path d="M17 27 Q20 30 23 27" stroke="#1a1a2e" stroke-width="1.5" fill="none" stroke-linecap="round"/><polygon points="8,10 12,0 16,10" fill="#81d4fa"/><polygon points="24,10 28,0 32,10" fill="#81d4fa"/></svg>
+                        </div>
+                        <span class="theme-name">Cute Stitch</span>
+                    </button>
+                    <button class="theme-card" data-theme="minimal" role="radio" aria-checked="false">
+                        <div class="theme-preview theme-minimal-bg">
+                            <svg class="theme-icon" viewBox="0 0 40 40" width="36" height="36"><line x1="20" y1="4" x2="20" y2="36" stroke="#1a1a1a" stroke-width="1.2"/><line x1="4" y1="20" x2="36" y2="20" stroke="#1a1a1a" stroke-width="1.2"/><circle cx="20" cy="20" r="10" stroke="#1a1a1a" stroke-width="1.2" fill="none"/></svg>
+                        </div>
+                        <span class="theme-name">Minimal</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="startCameraBtn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Mulai Kamera
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== LAYAR 2: KAMERA ========== -->
+    <section class="screen" id="cameraScreen">
+        <div class="camera-topbar">
+            <button class="btn-icon" id="backBtn" aria-label="Kembali">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <span class="theme-badge" id="themeBadge">Bucin</span>
+            <div class="spacer-22"></div>
+        </div>
+
+        <div class="video-wrapper" id="videoWrapper">
+            <video id="video" autoplay playsinline muted></video>
+            <div class="countdown-overlay" id="countdownOverlay" aria-hidden="true">
+                <span class="countdown-num" id="countdownNum">3</span>
+            </div>
+            <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+            <div class="capture-ok" id="captureOk" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+        </div>
+
+        <div class="camera-bottom">
+            <div class="photo-dots" id="photoDots" aria-label="Progres foto">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <button class="btn-capture" id="captureBtn" aria-label="Ambil foto">
+                <span class="capture-ring"></span>
+                <span class="capture-inner"></span>
+            </button>
+            <p class="capture-hint" id="captureHint">Tekan untuk ambil 3 foto</p>
+        </div>
+    </section>
+
+    <!-- ========== LAYAR 3: HASIL ========== -->
+    <section class="screen" id="resultScreen">
+        <div class="screen-inner result-inner">
+            <h2 class="result-title">Hasil Photomu</h2>
+            <div class="photostrip-scroll">
+                <canvas id="photostripCanvas"></canvas>
+            </div>
+            <div class="result-actions">
+                <button class="btn-primary" id="downloadBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download
+                </button>
+                <button class="btn-secondary" id="retryBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                    Ulangi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
